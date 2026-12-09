@@ -114,6 +114,8 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
   const page = pagesData[index];
 
   const renderCertificateInputs = (p: CertificateFields, idx: number) => {
+    const isAcceptancePage = idx === 2;
+
     return (
       <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4 h-fit sticky top-10">
         <div className="flex items-center justify-between">
@@ -202,7 +204,7 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
             </div>
           )}
 
-          {!p.certificateTitle.includes('ACCEPTANCE') && (
+          {!isAcceptancePage && (
             <div>
               <label className="block text-[10px] font-bold uppercase">Internship Title</label>
               <input
@@ -235,7 +237,7 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
             </div>
           </div>
 
-          {p.certificateTitle.includes('ACCEPTANCE') && (
+          {isAcceptancePage && (
             <>
               <div>
                 <label className="block text-[10px] font-bold uppercase">Internship Title</label>
@@ -460,7 +462,7 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
           </div>
         )}
 
-        {!p.certificateTitle.includes('ACCEPTANCE') && (
+        {!isAcceptancePage && (
           <div>
             <label className="block text-[10px] font-bold text-slate-500 uppercase">Wish Message</label>
             <textarea
@@ -476,7 +478,7 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
   };
 
   const isAttendance = page.certificateTitle.includes('ATTENDANCE');
-  const isAcceptance = page.certificateTitle.includes('ACCEPTANCE');
+  const isAcceptance = index === 2;
   const sectionPadding = isAcceptance ? '150px 80px 60px 80px' : '180px 90px 80px 90px';
 
   return (
