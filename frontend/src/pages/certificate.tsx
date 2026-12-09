@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import CertificateManager from '../admin/CertificateManager';
+import { getCurrentDate } from '../admin/CertificateContext';
 import toast, { Toaster } from 'react-hot-toast';
 import { API_BASE } from '../config';
 
@@ -54,9 +55,9 @@ const formatDateForDisplay = (dateStr: string): string => {
 const defaultFields: CertificateFields = {
   studentName: "Ms SRIJANNADEVI V M",
   collegeName: "Rani Anna Government College for Women, Tirunelveli",
-  fromDate: "2025-12-12",
-  toDate: "2026-03-30",
-  date: '2026-03-30',
+  fromDate: getCurrentDate(),
+  toDate: getCurrentDate(),
+  date: getCurrentDate(),
   certificateTitle: 'ATTENDANCE CERTIFICATE',
   projectTitle: 'ENTERPRISE WORKFLOW AUTOMATION SYSTEM',
   certificateContent: 'This is to certify that {{student Name}} final year {{department}} student of {{college Name}} has successfully attended the Internship on "{{internship Title}}" at PCS Software Solutions from {{from Date}} to {{to Date}}. During this period, the student was present and actively participated in all the scheduled sessions. The student has demonstrated consistent attendance and engagement throughout the period.',

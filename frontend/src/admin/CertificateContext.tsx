@@ -48,12 +48,20 @@ export const formatDateForDisplay = (dateStr: string): string => {
   return dateStr;
 };
 
+export const getCurrentDate = (): string => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 export const defaultFields: CertificateFields = {
   studentName: "Ms SRIJANNADEVI V M",
   collegeName: "Rani Anna Government College for Women, Tirunelveli",
-  fromDate: "2025-12-12",
-  toDate: "2026-03-30",
-  date: '2026-03-30',
+  fromDate: getCurrentDate(),
+  toDate: getCurrentDate(),
+  date: getCurrentDate(),
   certificateTitle: 'ATTENDANCE CERTIFICATE',
   projectTitle: 'ENTERPRISE WORKFLOW AUTOMATION SYSTEM',
   certificateContent: 'This is to certify that {{student Name}} final year {{department}} student of {{college Name}} has successfully attended the Internship on "{{internship Title}}" at PCS Software Solutions from {{from Date}} to {{to Date}}. During this period, the student was present and actively participated in all the scheduled sessions. The student has demonstrated consistent attendance and engagement throughout the period.',
@@ -80,6 +88,7 @@ export const defaultPages: CertificateFields[] = [
   {
     ...defaultFields,
     certificateTitle: 'ATTENDANCE CERTIFICATE',
+    showQrCode: false,
   },
   {
     ...defaultFields,
@@ -109,7 +118,8 @@ Upon successful completion, you will receive an {{internship Completion Title}} 
 
 Warm regards,
 
-**FOR PCS SOFTWARE SOLUTIONS**`
+**FOR PCS SOFTWARE SOLUTIONS**`,
+    showQrCode: false
   },
   {
     ...defaultFields,

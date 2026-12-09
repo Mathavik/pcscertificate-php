@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import html2canvas from 'html2canvas';
 import { toJpeg, toPng } from 'html-to-image';
 import jsPDF from 'jspdf';
-import { useCerts, CertificateFields } from './CertificateContext';
+import { getCurrentDate, useCerts, CertificateFields } from './CertificateContext';
 import { authHeaders } from '../auth';
 import { API_BASE } from '../config';
 import toast from 'react-hot-toast';
@@ -45,9 +45,9 @@ const getDefaultCompletionOptions = (): CompletionOptions => ({
   completionTypes: [],
   studentName: '',
   courseTitle: '',
-  fromDate: '',
-  toDate: '',
-  dateOfIssue: '',
+  fromDate: getCurrentDate(),
+  toDate: getCurrentDate(),
+  dateOfIssue: getCurrentDate(),
   signatureImage: DEFAULT_SIGNATURE_IMAGE,
 });
 

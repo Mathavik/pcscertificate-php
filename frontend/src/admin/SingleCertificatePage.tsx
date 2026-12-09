@@ -342,7 +342,7 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
           )}
         </div>
 
-        <div className="rounded border border-slate-300 bg-white p-3">
+        {idx !== 0 && idx !== 2 && <div className="rounded border border-slate-300 bg-white p-3">
           <div className="flex items-center justify-between">
             <div className="pr-2">
               <label className="block text-[10px] font-bold uppercase">
@@ -369,7 +369,7 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
               />
             </button>
           </div>
-        </div>
+        </div>}
 
         <div>
           <label className="block text-[10px] font-bold text-slate-500 uppercase">Signature Image</label>
@@ -571,7 +571,7 @@ const SingleCertificatePage: React.FC<{ index: number }> = ({ index }) => {
                     </div>
                   </div>
                 )}
-                {page.showQrCode && qrCodes[index] && (
+                {index !== 0 && index !== 2 && page.showQrCode && qrCodes[index] && (
                   <div style={{ marginTop: "-150px", marginLeft: "-3px" }}>
                     <img
                       src={qrCodes[index]}
